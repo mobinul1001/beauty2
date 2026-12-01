@@ -9,9 +9,9 @@
     var alt=p.asin?'https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=US&ASIN='+encodeURIComponent(p.asin)+'&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL500_':'';
     var src=p.image||alt;
     var media=src?'<img src="'+esc(src)+'"'+(p.image&&alt?' data-alt="'+esc(alt)+'"':'')+' alt="'+esc(title)+'" loading="lazy" referrerpolicy="no-referrer">':'<span class="mono" aria-hidden="true">'+esc(p.category.charAt(0))+'</span>';
-    return '<article class="card"><div class="ph">'+media+'<span class="tag">'+esc(p.category)+'</span></div>'+
-      '<div class="body"><div class="cat"><a href="'+slug(p.dept)+'.html#'+slug(p.category)+'">'+esc(p.category)+'</a></div><h3>'+esc(title)+'</h3>'+(p.description?'<p>'+esc(p.description)+'</p>':'')+
-      '<div class="buy"><a href="'+esc(p.link)+'" target="_blank" rel="sponsored noopener" aria-label="View '+esc(title)+' on Amazon (opens in a new tab)"><span>View on Amazon</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></article>';
+    return '<a class="card" href="'+esc(p.link)+'" target="_blank" rel="sponsored noopener" aria-label="View '+esc(title)+' on Amazon (opens in a new tab)"><div class="ph">'+media+'<span class="tag">'+esc(p.category)+'</span></div>'+
+      '<div class="body"><span class="cat"><span class="cc">'+esc(p.category)+'</span></span><h3>'+esc(title)+'</h3>'+(p.description?'<p>'+esc(p.description)+'</p>':'')+
+      '<span class="buy"><span class="bb"><span>View on Amazon</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span></div></a>';
   }
 
   /* contact form: set ENDPOINT to a Formspree URL to send messages */

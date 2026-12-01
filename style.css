@@ -96,8 +96,8 @@ h2{font-family:var(--font-display);font-size:clamp(24px,3.2vw,34px);letter-spaci
 .card h3{font-size:16px;line-height:1.3;margin:0;font-weight:600;overflow-wrap:anywhere}
 .card p{margin:0;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
 .card .buy{margin-top:auto;padding-top:10px}
-.card .buy a{display:block;text-align:center;background:var(--gold);color:#1a1517;font-weight:700;text-decoration:none;padding:10px 12px;border-radius:9px}
-.card .buy a:hover{filter:brightness(.95)}
+.card .buy .bb{display:block;text-align:center;background:var(--gold);color:#1a1517;font-weight:700;text-decoration:none;padding:10px 12px;border-radius:9px}
+.card .buy .bb:hover{filter:brightness(.95)}
 .more{display:flex;justify-content:center;margin-top:24px}
 .empty{padding:40px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
 
@@ -226,8 +226,8 @@ section.tight{padding:14px 0}
 
 /* product card: category line */
 .card .cat{font-size:12px;color:var(--muted)}
-.card .cat a{color:var(--red);text-decoration:none;font-weight:600}
-.card .cat a:hover{text-decoration:underline}
+.card .cat .cc{color:var(--red);text-decoration:none;font-weight:600}
+.card .cat .cc:hover{text-decoration:underline}
 
 @media (max-width:1020px){
   .fgrid2{grid-template-columns:200px minmax(0,1fr)}
@@ -389,7 +389,7 @@ section.tight{padding:14px 0}
 }
 @media (max-width:480px){.dh-row .itile{width:60px;height:60px;border-radius:18px}.dh-row .itile .ic{width:30px;height:30px}.dh-facts li{flex:1}.card h3{font-size:14.5px}.card .body{padding:11px}}
 @media (prefers-reduced-motion:reduce){.side,.ov{transition:none}}
-@media (max-width:480px){.card .buy a{font-size:14px;padding:11px 6px}}
+@media (max-width:480px){.card .buy .bb{font-size:14px;padding:11px 6px}}
 
 /* ---------- polished cards & buttons ---------- */
 .card{border-radius:18px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(26,21,23,.05);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;position:relative}
@@ -401,15 +401,15 @@ section.tight{padding:14px 0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card .ph img{mix-blend-mode:normal;background:#fff}}
 .card .ph .tag{display:none}
 .card .body{padding:14px 15px 15px;gap:7px}
-.card .cat a{display:inline-block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;background:rgba(179,32,47,.08);color:var(--red);padding:4px 10px;border-radius:999px;font-weight:700}
-.card .cat a:hover{background:var(--red);color:var(--red-ink);text-decoration:none}
+.card .cat .cc{display:inline-block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;background:rgba(179,32,47,.08);color:var(--red);padding:4px 10px;border-radius:999px;font-weight:700}
+.card .cat .cc:hover{background:var(--red);color:var(--red-ink);text-decoration:none}
 .card h3{font-size:15.5px;line-height:1.35;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(1.35em*3)}
 .card .buy{padding-top:12px}
-.card .buy a{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#c9323f,#9c1b28);color:#fff;font-weight:700;font-size:15px;padding:12px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(179,32,47,.28);transition:transform .15s,box-shadow .15s,background .15s}
-.card .buy a svg{transition:transform .15s}
-.card .buy a:hover{filter:none;box-shadow:0 8px 18px rgba(179,32,47,.38);transform:translateY(-1px)}
-.card .buy a:hover svg{transform:translate(2px,-2px)}
-.card .buy a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card .buy .bb{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#c9323f,#9c1b28);color:#fff;font-weight:700;font-size:15px;padding:12px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(179,32,47,.28);transition:transform .15s,box-shadow .15s,background .15s}
+.card .buy .bb svg{transition:transform .15s}
+.card .buy .bb:hover{filter:none;box-shadow:0 8px 18px rgba(179,32,47,.38);transform:translateY(-1px)}
+.card .buy .bb:hover svg{transform:translate(2px,-2px)}
+.card .buy .bb:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ph .mono{width:auto;height:auto;background:none;font-size:56px;color:var(--red);opacity:.5}
 
 .btn{border-radius:999px;padding:12px 22px;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.06);transition:transform .15s,box-shadow .15s,background .15s,color .15s}
@@ -421,10 +421,10 @@ section.tight{padding:14px 0}
 .btn.ghost:hover{border-color:var(--red);color:var(--red)}
 .btn.ghostw:hover{background:#fff;color:#8f1823}
 .chip,.qc{transition:border-color .15s,background .15s}
-@media (max-width:480px){.card .buy a{font-size:14px;padding:11px 8px;gap:6px}.card h3{font-size:14px;min-height:calc(1.35em*3)}}
+@media (max-width:480px){.card .buy .bb{font-size:14px;padding:11px 8px;gap:6px}.card h3{font-size:14px;min-height:calc(1.35em*3)}}
 @media (prefers-reduced-motion:reduce){.card,.card:hover,.card .ph img,.btn:hover{transition:none;transform:none}}
-.card .buy a{white-space:nowrap;font-size:14px;padding:11px 10px;gap:6px}
-.card .buy a span{white-space:nowrap}
+.card .buy .bb{white-space:nowrap;font-size:14px;padding:11px 10px;gap:6px}
+.card .buy .bb span{white-space:nowrap}
 
 /* ---------- locations & online profiles ---------- */
 .locs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -498,17 +498,12 @@ section.tight{padding:14px 0}
 .mapbox{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--soft);margin-bottom:14px}
 .mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
-/* whole card is clickable: the "View on Amazon" link stretches over the card */
-.card .buy a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
-.card{cursor:pointer}
-.card .cat a{position:relative;z-index:2}
-.card:has(.buy a:focus-visible){outline:3px solid var(--red);outline-offset:2px}
-.card .buy a:focus-visible{outline:none}
-
-/* no-result help: point shoppers to the store */
-.nf-help{margin:18px auto 4px;max-width:420px;padding:16px;border-radius:16px;background:rgba(179,32,47,.06);border:1px solid rgba(179,32,47,.18);text-align:center;color:var(--ink,#1a1517)}
-.nf-help b{display:block;font-size:15px}.nf-help p{margin:6px 0 12px;color:var(--muted);font-size:14px}
-.nf-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.nf-btns a{flex:1 1 150px;text-decoration:none;font-weight:700;font-size:14px;padding:11px 12px;border-radius:999px;text-align:center}
-.nf-call{background:var(--red);color:var(--red-ink,#fff)}
-.nf-map{background:#fff;color:var(--red);border:1px solid var(--red)}
+/* whole card is one real link: no nested links, no transforms that move the click target */
+a.card{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:rgba(179,32,47,.12);touch-action:manipulation;transform:none!important}
+a.card:hover{transform:none!important}
+.card .buy{display:block}
+.card .buy .bb{transform:none!important;pointer-events:none}
+.card .cat .cc{display:inline-block}
+a.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.card .buy .bb:active{transform:none!important}
+a.card:active{border-color:var(--red)}
