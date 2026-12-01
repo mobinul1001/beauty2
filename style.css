@@ -504,3 +504,11 @@ section.tight{padding:14px 0}
 .card .cat a{position:relative;z-index:2}
 .card:has(.buy a:focus-visible){outline:3px solid var(--red);outline-offset:2px}
 .card .buy a:focus-visible{outline:none}
+
+/* no-result help: point shoppers to the store */
+.nf-help{margin:18px auto 4px;max-width:420px;padding:16px;border-radius:16px;background:rgba(179,32,47,.06);border:1px solid rgba(179,32,47,.18);text-align:center;color:var(--ink,#1a1517)}
+.nf-help b{display:block;font-size:15px}.nf-help p{margin:6px 0 12px;color:var(--muted);font-size:14px}
+.nf-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.nf-btns a{flex:1 1 150px;text-decoration:none;font-weight:700;font-size:14px;padding:11px 12px;border-radius:999px;text-align:center}
+.nf-call{background:var(--red);color:var(--red-ink,#fff)}
+.nf-map{background:#fff;color:var(--red);border:1px solid var(--red)}

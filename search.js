@@ -181,7 +181,13 @@
     out.sort(function(a,b){return b.s-a.s||b.c.n-a.c.n});
     return out.slice(0,4).map(function(o){return o.c});
   }
-  window.EveSearch={rank:rank,test:test,norm:norm,ready:function(){build();return true}};
+  
+  var MAPS='https://www.google.com/maps/search/?api=1&query=Eve+Beauty+Source+136-14+Roosevelt+Ave+Flushing+NY+11354';
+  function helpHtml(q){
+    return '<div class="nf-help"><b>Can\u2019t find it online? It may be in our store.</b><p>Our Flushing team can check for \u201c'+esc(q)+'\u201d. Call us or stop by.</p><div class="nf-btns"><a class="nf-call" href="tel:+17183539993">Call +1 718-353-9993</a><a class="nf-map" href="'+MAPS+'" target="_blank" rel="noopener">Get directions</a></div></div>';
+  }
+  function logMiss(q){try{if(window.clarity){clarity('set','search_no_result',String(q).slice(0,80));clarity('event','search_no_result')}}catch(e){}}
+window.EveSearch={help:helpHtml,miss:logMiss,rank:rank,test:test,norm:norm,ready:function(){build();return true}};
 
   /* ---------- UI helpers ---------- */
   function hi(t,toks){
@@ -327,6 +333,7 @@
     }else{
       if(soAll)soAll.hidden=true;
       h+='<div class="so-empty"><b>No products found for “'+esc(qn)+'”</b><p>Check the spelling, or try a shorter word like “serum” or “brush”.</p></div>';
+      h+=helpHtml(qn);
       var pop2=popular();
       if(pop2.length)h+='<section class="so-sec"><div class="so-h"><b>Try one of these</b></div><div class="qs">'+pop2.map(function(w){return '<button type="button" data-q="'+esc(w)+'">'+esc(w)+'</button>'}).join('')+'</div></section>';
       h+='<section class="so-sec"><div class="so-h"><b>Shop by department</b></div><div class="dg">'+depts().map(function(d){return '<a href="'+slug(d.name)+'.html"><b>'+esc(d.name)+'</b><small>'+d.n+' products</small></a>'}).join('')+'</div></section>';

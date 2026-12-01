@@ -198,7 +198,8 @@
     }
     function render(){
       var l=filtered(),s=l.slice(0,state.shown);
-      grid.innerHTML=s.length?s.map(card).join(''):'<div class="empty"><b>No products found'+(state.q?' for \u201c'+esc(state.q)+'\u201d':'')+'.</b><br>Check the spelling, try a shorter word, or <button type="button" class="lnk" id="eclr">show everything</button>.</div>';
+      grid.innerHTML=s.length?s.map(card).join(''):'<div class="empty"><b>No products found'+(state.q?' for \u201c'+esc(state.q)+'\u201d':'')+'.</b><br>Check the spelling, try a shorter word, or <button type="button" class="lnk" id="eclr">show everything</button>.'+(state.q&&window.EveSearch?EveSearch.help(state.q.trim()):'')+'</div>';
+      if(!s.length&&state.q&&window.EveSearch)EveSearch.miss(state.q.trim());
       var ec=$('eclr');if(ec)ec.addEventListener('click',function(){$('reset').click()});
       count.textContent=l.length+' product'+(l.length===1?'':'s')+(state.q?' for \u201c'+state.q.trim()+'\u201d':'')+(state.dept?' in '+state.dept:'')+(state.cat?' / '+state.cat:'')+(state.fix?' (showing results for \u201c'+state.fix+'\u201d)':'')+(state.partial?' (partial matches)':'');
       more.hidden=l.length<=state.shown;
