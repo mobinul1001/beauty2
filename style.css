@@ -497,3 +497,10 @@ section.tight{padding:14px 0}
 .mapp h3{margin-bottom:12px}
 .mapbox{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--soft);margin-bottom:14px}
 .mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* whole card is clickable: the "View on Amazon" link stretches over the card */
+.card .buy a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
+.card{cursor:pointer}
+.card .cat a{position:relative;z-index:2}
+.card:has(.buy a:focus-visible){outline:3px solid var(--red);outline-offset:2px}
+.card .buy a:focus-visible{outline:none}
